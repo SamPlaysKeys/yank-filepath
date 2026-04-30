@@ -1,0 +1,120 @@
+
+# yank-filepath.nvim
+
+Yank the absolute path of the current file in Neovim.
+
+`yank-filepath.nvim` provides a small Lua function that copies the full path of the current buffer, including the filename, so you can paste it into a terminal, browser, commit message, or another editor.
+
+## Features
+
+- Yanks the full absolute path of the current file.
+- Includes the filename.
+- Works well with lazy-loaded keymaps.
+- Small Lua API with no required dependencies.
+
+## Demo
+
+<!-- Replace this section with your screen recording / asciinema / gif -->
+
+**Screen recording placeholder:**
+
+[Add demo here]
+
+## Requirements
+
+- Neovim with Lua support. Neovim exposes Lua modules through `require(...)`, which is the standard way plugins provide functions.
+- Clipboard support is recommended if you want to copy to the system clipboard using the `+` register.
+
+## Installation
+
+### lazy.nvim
+
+`lazy.nvim` plugin specs commonly use a `keys` field so mappings can trigger lazy-loading, and plugin specs are usually returned from Lua modules with `return { ... }`.
+
+```lua
+return {
+  {
+    "samplayskeys/yank-filepath",
+    keys = {
+      {
+        "<leader>yp",
+        function()
+          require("yank_filepath").yank_filepath()
+        end,
+        desc = "Yank current file path",
+      },
+    },
+  },
+}
+```
+
+### packer.nvim
+
+`packer.nvim` plugin definitions are added inside `startup(function(use) ... end)` blocks using `use` declarations.
+
+```lua
+require("packer").startup(function(use)
+  use({
+    "samplayskeys/yank-filepath",
+    config = function()
+      vim.keymap.set("n", "<leader>yp", function()
+        require("yank_filepath").yank_filepath()
+      end, { desc = "Yank current file path" })
+    end,
+  })
+end)
+```
+
+### vim-plug
+
+```vim
+Plug 'samplayskeys/yank-filepath'
+```
+
+Then add a mapping in your Neovim config:
+
+```lua
+vim.keymap.set("n", "<leader>yp", function()
+  require("yank_filepath").yank_filepath()
+end, { desc = "Yank current file path" })
+```
+
+### mini.deps
+
+`mini.deps` adds plugins with `MiniDeps.add()` using a `source` field for the repository.
+
+```lua
+local add = MiniDeps.add
+
+add({ source = "samplayskeys/yank-filepath" })
+
+vim.keymap.set("n", "<leader>yp", function()
+  require("yank_filepath").yank_filepath()
+end, { desc = "Yank current file path" })
+```
+
+### Native packages
+
+Neovim's built-in package system can load plugins from `pack/*/start`, and newer package-management guidance around built-in package workflows uses GitHub-style repository sources as the plugin reference.
+
+```bash
+git clone https://github.com/samplayskeys/yank-filepath \
+  ~/.local/share/nvim/site/pack/plugins/start/yank-filepath
+```
+
+Then add your mapping:
+
+```lua
+vim.keymap.set("n", "<leader>yp", function()
+  require("yank_filepath").yank_filepath()
+end, { desc = "Yank current file path" })
+```
+
+## Usage
+
+Call the exported Lua function from a mapping, command, or your own config. The plugin uses `vim.api.nvim_buf_get_name(0)` to read the current buffer's filename, which returns the current buffer name and is suitable for getting the full file path.
+
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
