@@ -12,14 +12,6 @@ Yank the absolute path of the current file in Neovim.
 - Works well with lazy-loaded keymaps.
 - Small Lua API with no required dependencies.
 
-## Demo
-
-<!-- Replace this section with your screen recording / asciinema / gif -->
-
-**Screen recording placeholder:**
-
-[Add demo here]
-
 ## Requirements
 
 - Neovim with Lua support. Neovim exposes Lua modules through `require(...)`, which is the standard way plugins provide functions.
