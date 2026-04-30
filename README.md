@@ -1,9 +1,9 @@
 
-# yank-filepath.nvim
+# yank-filepath
 
 Yank the absolute path of the current file in Neovim.
 
-`yank-filepath.nvim` provides a small Lua function that copies the full path of the current buffer, including the filename, so you can paste it into a terminal, browser, commit message, or another editor.
+`yank-filepath` provides a small Lua function that copies the full path of the current buffer, including the filename, so you can paste it into a terminal, browser, commit message, or another editor.
 
 ## Features
 
@@ -11,6 +11,9 @@ Yank the absolute path of the current file in Neovim.
 - Includes the filename.
 - Works well with lazy-loaded keymaps.
 - Small Lua API with no required dependencies.
+
+## Examples
+<img width="829" height="630" alt="yank-filepath-example" src="https://github.com/user-attachments/assets/96254402-7243-49cd-96f5-9eeddd0f36d2" />
 
 ## Requirements
 
