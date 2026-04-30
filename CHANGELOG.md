@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.1.1
+
+- Fixed duplicate help tags in documentation.
+- Updated README and help docs with `:YankFilepath` command examples.
+
 ## v0.1.0
 
 Initial release of yank-filepath.nvim.
