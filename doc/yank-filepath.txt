@@ -6,12 +6,12 @@ License: MIT
 ===============================================================================
 CONTENTS                                                    *yank-filepath-contents*
 
-1. Introduction ................................................ *yank-filepath-intro*
-2. Requirements .............................................. *yank-filepath-reqs*
-3. Installation .............................................. *yank-filepath-install*
-4. Usage ....................................................... *yank-filepath-use*
-5. Commands ................................................. *yank-filepath-cmds*
-6. Notes ..................................................... *yank-filepath-notes*
+1. Introduction ................................................ |yank-filepath-intro|
+2. Requirements ............................................... |yank-filepath-reqs|
+3. Installation ............................................. |yank-filepath-install|
+4. Usage ........................................................ |yank-filepath-use|
+5. Commands .................................................... |yank-filepath-cmds|
+6. Notes ...................................................... |yank-filepath-notes|
 
 ===============================================================================
 1. Introduction                                                *yank-filepath-intro*
@@ -121,19 +121,24 @@ its filename.
 ===============================================================================
 5. Commands                                                     *yank-filepath-cmds*
 
-The plugin does not define user commands by default.
-
-If you want a command, create one in your config:
+The plugin provides a `:YankFilepath` command when you call `setup()`:
 >
-	vim.api.nvim_create_user_command("YankFilepath", function()
-	  require("yank_filepath").yank_filepath()
-	end, {})
+	require("yank_filepath").setup()
 <
 
 Then run:
 >
 	:YankFilepath
 <
+
+You can also configure a keymap through `setup()`:
+>
+	require("yank_filepath").setup({
+	  keymap = "<leader>yp",
+	})
+<
+
+This registers both the `:YankFilepath` command and the specified keymap.
 
 ===============================================================================
 6. Notes                                                       *yank-filepath-notes*

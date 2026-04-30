@@ -128,6 +128,40 @@ end, { desc = "Yank current file path" })
 
 Call the exported Lua function from a mapping, command, or your own config. The plugin uses `vim.api.nvim_buf_get_name(0)` to read the current buffer's filename, which returns the current buffer name and is suitable for getting the full file path.
 
+### Using the Command
+
+The plugin provides a `:YankFilepath` command when you call `setup()`. Add this to your config:
+
+```lua
+require("yank_filepath").setup()
+```
+
+Then you can run:
+
+```vim
+:YankFilepath
+```
+
+### Using setup() with a Keymap
+
+You can also configure a keymap through `setup()`:
+
+```lua
+require("yank_filepath").setup({
+  keymap = "<leader>yp",
+})
+```
+
+This registers both the `:YankFilepath` command and the specified keymap.
+
+### Calling the Function Directly
+
+If you prefer not to use `setup()`, you can call the function directly:
+
+```lua
+require("yank_filepath").yank_filepath()
+```
+
 
 ## License
 
