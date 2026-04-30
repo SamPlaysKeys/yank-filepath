@@ -20,7 +20,9 @@ Yank the absolute path of the current file in Neovim.
 ## Installation
 
 ### lazy.nvim
-
+<details>
+<summary>Instructions:</summary>
+  
 `lazy.nvim` plugin specs commonly use a `keys` field so mappings can trigger lazy-loading, and plugin specs are usually returned from Lua modules with `return { ... }`.
 
 ```lua
@@ -39,9 +41,13 @@ return {
   },
 }
 ```
+</details>
 
 ### packer.nvim
 
+<details>
+<summary>Instructions:</summary>
+  
 `packer.nvim` plugin definitions are added inside `startup(function(use) ... end)` blocks using `use` declarations.
 
 ```lua
@@ -56,9 +62,13 @@ require("packer").startup(function(use)
   })
 end)
 ```
+</details>
 
 ### vim-plug
 
+<details>
+<summary>Instructions:</summary>
+  
 ```vim
 Plug 'samplayskeys/yank-filepath'
 ```
@@ -70,9 +80,13 @@ vim.keymap.set("n", "<leader>yp", function()
   require("yank_filepath").yank_filepath()
 end, { desc = "Yank current file path" })
 ```
+</details>
 
 ### mini.deps
 
+<details>
+<summary>Instructions:</summary>
+  
 `mini.deps` adds plugins with `MiniDeps.add()` using a `source` field for the repository.
 
 ```lua
@@ -84,9 +98,13 @@ vim.keymap.set("n", "<leader>yp", function()
   require("yank_filepath").yank_filepath()
 end, { desc = "Yank current file path" })
 ```
+</details>
 
 ### Native packages
 
+<details>
+<summary>Instructions:</summary>
+  
 Neovim's built-in package system can load plugins from `pack/*/start`, and newer package-management guidance around built-in package workflows uses GitHub-style repository sources as the plugin reference.
 
 ```bash
@@ -101,6 +119,7 @@ vim.keymap.set("n", "<leader>yp", function()
   require("yank_filepath").yank_filepath()
 end, { desc = "Yank current file path" })
 ```
+</details>
 
 ## Usage
 
