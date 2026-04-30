@@ -1,0 +1,148 @@
+*yank-filepath.txt*	Yank the absolute path of the current file
+
+Author: Sam Fleming
+License: MIT
+
+===============================================================================
+CONTENTS                                                    *yank-filepath-contents*
+
+1. Introduction ................................................ *yank-filepath-intro*
+2. Requirements .............................................. *yank-filepath-reqs*
+3. Installation .............................................. *yank-filepath-install*
+4. Usage ....................................................... *yank-filepath-use*
+5. Commands ................................................. *yank-filepath-cmds*
+6. Notes ..................................................... *yank-filepath-notes*
+
+===============================================================================
+1. Introduction                                                *yank-filepath-intro*
+
+`yank-filepath.nvim` is a small Lua plugin that yanks the full absolute path of
+the current buffer, including the filename.
+
+This is useful when sharing file locations, copying paths into a shell, opening
+files in other tools, or pasting exact file references into notes, commits, and
+chat.
+
+The plugin exposes a Lua function you can call from a mapping, command, or your
+own config.
+
+Main entry point:
+>
+	require("yank_filepath").yank_filepath()
+<
+
+===============================================================================
+2. Requirements                                                  *yank-filepath-reqs*
+
+- Neovim with Lua support.
+- Clipboard support if you want to copy to the system clipboard via the `+`
+  register.
+
+===============================================================================
+3. Installation                                                *yank-filepath-install*
+
+lazy.nvim ~
+>
+	return {
+	  {
+	    "samplayskeys/yank-filepath",
+	    keys = {
+	      {
+	        "<leader>yp",
+	        function()
+	          require("yank_filepath").yank_filepath()
+	        end,
+	        desc = "Yank current file path",
+	      },
+	    },
+	  },
+	}
+<
+
+packer.nvim ~
+>
+	require("packer").startup(function(use)
+	  use({
+	    "samplayskeys/yank-filepath",
+	    config = function()
+	      vim.keymap.set("n", "<leader>yp", function()
+	        require("yank_filepath").yank_filepath()
+	      end, { desc = "Yank current file path" })
+	    end,
+	  })
+	end)
+<
+
+vim-plug ~
+>
+	Plug 'samplayskeys/yank-filepath'
+<
+
+Then add a mapping:
+>
+	vim.keymap.set("n", "<leader>yp", function()
+	  require("yank_filepath").yank_filepath()
+	end, { desc = "Yank current file path" })
+<
+
+mini.deps ~
+>
+	local add = MiniDeps.add
+	add({ source = "samplayskeys/yank-filepath" })
+	vim.keymap.set("n", "<leader>yp", function()
+	  require("yank_filepath").yank_filepath()
+	end, { desc = "Yank current file path" })
+<
+
+Native packages ~
+>
+	git clone https://github.com/samplayskeys/yank-filepath \
+	  ~/.local/share/nvim/site/pack/plugins/start/yank-filepath
+<
+
+===============================================================================
+4. Usage                                                         *yank-filepath-use*
+
+The plugin does not require setup. Call the exported Lua function directly:
+>
+	require("yank_filepath").yank_filepath()
+<
+
+Recommended normal-mode mapping:
+>
+	vim.keymap.set("n", "<leader>yp", function()
+	  require("yank_filepath").yank_filepath()
+	end, { desc = "Yank current file path" })
+<
+
+When invoked, the plugin yanks the absolute path of the current file, including
+its filename.
+
+===============================================================================
+5. Commands                                                     *yank-filepath-cmds*
+
+The plugin does not define user commands by default.
+
+If you want a command, create one in your config:
+>
+	vim.api.nvim_create_user_command("YankFilepath", function()
+	  require("yank_filepath").yank_filepath()
+	end, {})
+<
+
+Then run:
+>
+	:YankFilepath
+<
+
+===============================================================================
+6. Notes                                                       *yank-filepath-notes*
+
+- Unsaved buffers do not have a file path. In that case the plugin should warn
+  instead of yanking an empty value.
+- If the implementation uses `vim.fn.setreg("+", path)`, the `+` register is
+  used for the system clipboard when clipboard support is available.
+- The plugin is intentionally minimal. Extra helpers such as yanking the file
+  name only or yanking a project-relative path can be added later.
+
+vim:tw=78:ts=8:noet:ft=help:norl:
